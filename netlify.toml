@@ -1,0 +1,17 @@
+# Netlify settings for the React frontend
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  # Warnings should not fail the production build
+  CI = "false"
+  # Socket.IO server on Render. If the Render service gets a different
+  # address, change it here and redeploy.
+  REACT_APP_BACKEND_URL = "https://kavya-code-editor.onrender.com"
+
+# Let React Router handle /editor/:roomId and other pages
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

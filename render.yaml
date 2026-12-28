@@ -1,0 +1,9 @@
+# Render blueprint for the Socket.IO server (free web service)
+services:
+  - type: web
+    name: kavya-code-editor
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
